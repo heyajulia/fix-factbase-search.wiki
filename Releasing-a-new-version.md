@@ -1,5 +1,4 @@
-Releasing a new version is a manual process (and something only Julia can do—
-at least for now).
+Releasing a new version is a manual process (and something only Julia can do—at least for now).
 
 1. Make awesome changes!
 2. Bump the version number in `package.json` and `manifest.json`.
