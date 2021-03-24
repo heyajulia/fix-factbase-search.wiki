@@ -1,11 +1,14 @@
-Releasing a new version is a manual process (and something only Julia can do—at least for now).
+Releasing a new version is a manual process (and something only Julia can do—at
+least for now).
 
-1. Make awesome changes!
-2. Bump the version number in `package.json` and `manifest.json`.
-3. Run `source .env`.
-4. Run `npm run sign`.
-5. Run `shasum -a 256 fix_factbase_search-<version>-an+fx.xpi` to calculate the SHA-256 hash.
-6. Add a new entry to `updates.json`, something like:
+1. Bump the version number in `package.json` and `manifest.json`.
+2. Run `source .env`.
+
+   `.env` should set two environment variables: `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET`.
+3. Run `npx web-ext sign --api-key $WEB_EXT_API_KEY --api-secret $WEB_EXT_API_SECRET` from the `src` directory.
+4. Run `shasum -a 256 web-ext-artifacts/fix_factbase_search-<version>-an+fx.xpi` to calculate the
+   SHA-256 hash.
+5. Add a new entry to `updates.json` that looks like:
 
    ```json
    {
@@ -15,5 +18,6 @@ Releasing a new version is a manual process (and something only Julia can do—a
    }
    ```
 
-7. Run `git push`.
-8. Create a new release using the GitHub UI.
+6. Run `git push`.
+7. Create a new release using the GitHub UI.
+
